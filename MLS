@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beycome MLS Questionnaire — Agent Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #F5F5F0;
+  color: #1C1C1C;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.topbar {
+  background: #1C1C1C;
+  color: white;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+}
+
+.topbar-title {
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar-title span {
+  background: #E8734A;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.searchbar {
+  background: white;
+  border-bottom: 1px solid #E0E0E0;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: sticky;
+  top: 45px;
+  z-index: 190;
+}
+
+#searchInput {
+  flex: 1;
+  max-width: 480px;
+  padding: 8px 14px 8px 36px;
+  border: 1.5px solid #E0E0E0;
+  border-radius: 6px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  outline: none;
+  background: #F5F5F0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") no-repeat 10px center;
+}
+#searchInput:focus { border-color: #E8734A; background-color: white; }
+#searchCount { font-size: 12px; color: #999; }
+
+.layout {
+  display: flex;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: calc(100vh - 88px);
+}
+
+.sidebar {
+  width: 210px;
+  flex-shrink: 0;
+  padding: 16px 0;
+  position: sticky;
+  top: 88px;
+  height: calc(100vh - 88px);
+  overflow-y: auto;
+  background: #F5F5F0;
+  border-right: 1px solid #E0E0DC;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  color: #666;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.15s;
+  user-select: none;
+}
+.sidebar-item:hover { color: #1C1C1C; background: #EBEBЕ6; }
+.sidebar-item.active { color: #E8734A; border-left-color: #E8734A; background: #FEF0EB; font-weight: 600; }
+
+.sidebar-num {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  flex-shrink: 0;
+  background: #E8E8E3; color: #777;
+  transition: all 0.15s;
+}
+.sidebar-item.active .sidebar-num { background: #E8734A; color: white; }
+
+.content {
+  flex: 1;
+  padding: 28px 32px;
+  min-width: 0;
+}
+
+.section { display: none; }
+.section.active { display: block; }
+
+.section-title { font-size: 20px; font-weight: 700; color: #1C1C1C; margin-bottom: 4px; }
+.section-sub { font-size: 13px; color: #888; margin-bottom: 22px; }
+
+/* Overview */
+.step-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.step-card {
+  background: white;
+  border: 1px solid #E8E8E3;
+  border-radius: 10px;
+  padding: 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+}
+.step-card:hover { border-color: #E8734A; box-shadow: 0 3px 10px rgba(0,0,0,0.07); transform: translateY(-1px); }
+
+.step-num {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  margin: 0 auto 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 13px;
+}
+
+.step-card-name { font-size: 12px; font-weight: 600; color: #1C1C1C; margin-bottom: 2px; }
+.step-card-time { font-size: 11px; color: #AAA; }
+
+/* Notice boxes */
+.notices { display: grid; gap: 8px; margin-bottom: 4px; }
+
+.notice {
+  border-radius: 8px;
+  padding: 11px 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  display: flex;
+  gap: 10px;
+}
+.notice-icon { font-size: 15px; flex-shrink: 0; padding-top: 1px; }
+.notice-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
+.notice.danger { background: #FFF0EE; border: 1px solid #F0A898; }
+.notice.danger .notice-label { color: #B83020; }
+.notice.warn { background: #FFF8E8; border: 1px solid #F0D070; }
+.notice.warn .notice-label { color: #9A7010; }
+.notice.success { background: #EEFAF3; border: 1px solid #88CCA0; }
+.notice.success .notice-label { color: #1A7040; }
+
+/* Field table */
+.field-table {
+  background: white;
+  border: 1px solid #E8E8E3;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.field-thead {
+  display: grid;
+  grid-template-columns: 200px 1fr 1fr;
+  gap: 0;
+  background: #F8F8F4;
+  border-bottom: 1px solid #E8E8E3;
+  padding: 9px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #AAA;
+}
+
+.field-row {
+  border-bottom: 1px solid #F2F2EE;
+}
+.field-row:last-child { border-bottom: none; }
+
+.field-row-top {
+  display: grid;
+  grid-template-columns: 200px 1fr 1fr;
+  gap: 0;
+  padding: 13px 16px;
+  cursor: pointer;
+  align-items: start;
+  transition: background 0.1s;
+}
+.field-row-top:hover { background: #FAFAF6; }
+
+.field-name-col { display: flex; align-items: flex-start; gap: 8px; }
+
+.req-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+.req-dot.r { background: #E8734A; }
+.req-dot.o { background: #D0D0CC; }
+
+.field-name { font-size: 13px; font-weight: 600; color: #1C1C1C; line-height: 1.4; }
+
+.ftype {
+  display: inline-block;
+  font-size: 10px; font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-top: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.ftype.text  { background: #EEF2FF; color: #4338CA; }
+.ftype.select{ background: #F0FDF4; color: #166534; }
+.ftype.upload{ background: #FFF7ED; color: #C2410C; }
+.ftype.yesno { background: #F0F9FF; color: #0369A1; }
+.ftype.number{ background: #FDF4FF; color: #7E22CE; }
+.ftype.multi { background: #ECFDF5; color: #065F46; }
+
+.field-what-col { font-size: 13px; color: #444; line-height: 1.6; padding-right: 12px; }
+
+.field-script-col {
+  font-size: 13px; color: #333;
+  line-height: 1.6;
+  display: flex; align-items: flex-start; gap: 6px;
+}
+.field-script-text { font-style: italic; flex: 1; }
+.field-script-text::before { content: '"'; }
+.field-script-text::after { content: '"'; }
+
+.expand-btn {
+  font-size: 11px; color: #CCC;
+  flex-shrink: 0;
+  padding-top: 3px;
+  transition: transform 0.2s;
+}
+.field-row.open .expand-btn { transform: rotate(180deg); }
+
+.field-extras {
+  display: none;
+  padding: 0 16px 14px 30px;
+  background: #FAFAF7;
+  border-top: 1px solid #F0F0EC;
+}
+.field-row.open .field-extras { display: block; }
+
+.extras-inner {
+  padding-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.extra-box {
+  border-radius: 7px;
+  padding: 10px 13px;
+  font-size: 12px;
+  line-height: 1.6;
+  flex: 1;
+  min-width: 220px;
+}
+.extra-box .elabel {
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+.extra-box.tip   { background: #FFF8E8; border: 1px solid #EDCF60; }
+.extra-box.tip   .elabel { color: #9A7010; }
+.extra-box.alert { background: #FFF0EE; border: 1px solid #F0A898; }
+.extra-box.alert .elabel { color: #B83020; }
+.extra-box.opts  { background: #F5F5F0; border: 1px solid #E0E0DC; flex-basis: 100%; }
+.extra-box.opts  .elabel { color: #666; }
+
+.opts-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.opts-chip {
+  background: white;
+  border: 1px solid #DCDCD8;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 11px; color: #555;
+}
+
+/* search / no results */
+#searchContainer { display: none; }
+#searchContainer.show { display: block; }
+.no-results { display: none; text-align: center; padding: 60px 20px; color: #AAA; }
+.no-results h3 { font-size: 16px; color: #777; margin-bottom: 6px; }
+
+@media (max-width: 800px) {
+  .sidebar { display: none; }
+  .field-thead { display: none; }
+  .field-row-top { grid-template-columns: 1fr; }
+  .field-what-col, .field-script-col { padding-top: 6px; }
+  .content { padding: 16px; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-title">🏠 Beycome MLS Questionnaire <span>Agent Guide</span></div>
+  <div style="font-size:12px;color:#666;">Internal Use Only</div>
+</div>
+
+<div class="searchbar">
+  <input type="text" id="searchInput" placeholder="Search any field (e.g. 'flood zone', 'parcel', 'photos', 'HOA')…">
+  <span id="searchCount"></span>
+</div>
+
+<div class="layout">
+
+  <div class="sidebar">
+    <div class="sidebar-item active" data-s="overview" onclick="go('overview',this)"><div class="sidebar-num">●</div>Overview</div>
+    <div class="sidebar-item" data-s="s1" onclick="go('s1',this)"><div class="sidebar-num">1</div>General Info</div>
+    <div class="sidebar-item" data-s="s2" onclick="go('s2',this)"><div class="sidebar-num">2</div>Tax / Community</div>
+    <div class="sidebar-item" data-s="s3" onclick="go('s3',this)"><div class="sidebar-num">3</div>Media</div>
+    <div class="sidebar-item" data-s="s4" onclick="go('s4',this)"><div class="sidebar-num">4</div>Features</div>
+    <div class="sidebar-item" data-s="s5" onclick="go('s5',this)"><div class="sidebar-num">5</div>Rooms</div>
+    <div class="sidebar-item" data-s="s6" onclick="go('s6',this)"><div class="sidebar-num">6</div>Remarks</div>
+    <div class="sidebar-item" data-s="s7" onclick="go('s7',this)"><div class="sidebar-num">7</div>Agreement</div>
+  </div>
+
+  <div class="content">
+
+    <div class="no-results" id="noResults"><h3>No results found</h3><p>Try a different keyword</p></div>
+    <div id="searchContainer"></div>
+
+    <!-- OVERVIEW -->
+    <div class="section active" id="sec-overview">
+      <div class="section-title">MLS Questionnaire — Agent Reference Guide</div>
+      <div class="section-sub">Use this guide on calls to help customers complete their listing form. Click a step to jump directly to it.</div>
+
+      <div class="step-grid">
+        <div class="step-card" onclick="go('s1')"><div class="step-num" style="background:#FEE8DC;color:#E8734A;">1</div><div class="step-card-name">General Info</div><div class="step-card-time">~10 min</div></div>
+        <div class="step-card" onclick="go('s2')"><div class="step-num" style="background:#E8F5E9;color:#2E7D32;">2</div><div class="step-card-name">Tax / Community</div><div class="step-card-time">~5 min</div></div>
+        <div class="step-card" onclick="go('s3')"><div class="step-num" style="background:#E3F2FD;color:#1565C0;">3</div><div class="step-card-name">Media</div><div class="step-card-time">~5 min</div></div>
+        <div class="step-card" onclick="go('s4')"><div class="step-num" style="background:#F3E5F5;color:#6A1B9A;">4</div><div class="step-card-name">Features</div><div class="step-card-time">~5 min</div></div>
+        <div class="step-card" onclick="go('s5')"><div class="step-num" style="background:#FFF3E0;color:#E65100;">5</div><div class="step-card-name">Rooms</div><div class="step-card-time">~5 min</div></div>
+        <div class="step-card" onclick="go('s6')"><div class="step-num" style="background:#E8EAF6;color:#283593;">6</div><div class="step-card-name">Remarks</div><div class="step-card-time">~3 min</div></div>
+        <div class="step-card" onclick="go('s7')"><div class="step-num" style="background:#FCE4EC;color:#B71C1C;">7</div><div class="step-card-name">Agreement</div><div class="step-card-time">~5 min</div></div>
+      </div>
+
+      <div class="notices">
+        <div class="notice danger"><div class="notice-icon">⛔</div><div><div class="notice-label">Critical — Name Must Match the Deed</div>The Legal Owner Name must match county property records exactly. Any mismatch blocks the listing and requires re-signing — causing delays. Always confirm this first.</div></div>
+        <div class="notice danger"><div class="notice-icon">⛔</div><div><div class="notice-label">MLS Selection Warning</div>Changing the MLS after starting the form erases all data. Confirm the correct MLS before the customer fills anything in.</div></div>
+        <div class="notice warn"><div class="notice-icon">⏱</div><div><div class="notice-label">Set Time Expectations</div>The full form takes ~33 minutes. Tell customers upfront to have their deed, tax bill, and room dimensions ready.</div></div>
+        <div class="notice success"><div class="notice-icon">💾</div><div><div class="notice-label">Form Saves Per Step</div>Progress saves when they click "Save & Continue" on each section. They can exit and return without losing work — as long as they saved before leaving.</div></div>
+      </div>
+    </div>
+
+    <!-- SECTION SHELLS -->
+    <div class="section" id="sec-s1">
+      <div class="section-title">Step 1 — General Information</div>
+      <div class="section-sub">Owner identity, property details, and basic specs · ~10 min</div>
+      <div id="tbl-s1"></div>
+    </div>
+    <div class="section" id="sec-s2">
+      <div class="section-title">Step 2 — Tax & Community Information</div>
+      <div class="section-sub">HOA, waterfront, taxes, and community features · ~5 min</div>
+      <div id="tbl-s2"></div>
+    </div>
+    <div class="section" id="sec-s3">
+      <div class="section-title">Step 3 — Media (Photos)</div>
+      <div class="section-sub">Photo upload for the MLS listing · ~5 min</div>
+      <div id="tbl-s3"></div>
+    </div>
+    <div class="section" id="sec-s4">
+      <div class="section-title">Step 4 — Features</div>
+      <div class="section-sub">Construction, interior, appliances, financing, room counts · ~5 min</div>
+      <div id="tbl-s4"></div>
+    </div>
+    <div class="section" id="sec-s5">
+      <div class="section-title">Step 5 — Rooms</div>
+      <div class="section-sub">Room type, floor level, and dimensions · ~5 min</div>
+      <div id="tbl-s5"></div>
+    </div>
+    <div class="section" id="sec-s6">
+      <div class="section-title">Step 6 — Remarks</div>
+      <div class="section-sub">Property description, driving directions, and required hazard disclosures · ~3 min</div>
+      <div id="tbl-s6"></div>
+    </div>
+    <div class="section" id="sec-s7">
+      <div class="section-title">Step 7 — MLS Agreement & Signature</div>
+      <div class="section-sub">Final listing agreement — must be signed to activate the listing · ~5 min</div>
+      <div id="tbl-s7"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const D = {
+  s1:[
+    {n:"Proof of Identity or Ownership",t:"upload",r:1,
+     w:"A legal document proving the seller owns or has the right to sell the property. Required before Beycome can activate the listing.",
+     s:"We need one document to verify ownership. The easiest option is usually a government-issued ID or your property deed.",
+     tip:"Accepted: Personal ID, Property Deed, or ALTA Settlement Statement. A photo of a driver's license is usually fastest.",
+     alert:null,opts:["Personal ID","Property Deed","ALTA Settlement Statement"]},
+    {n:"Your Full Name",t:"text",r:1,
+     w:"The name of the person who created the Beycome account. Not necessarily the legal owner — an LLC or trust name can be added later.",
+     s:"Enter the name you used when you signed up for Beycome.",
+     tip:"If they're an LLC or Trust, enter the individual's personal name here. Entity name is handled separately.",alert:null},
+    {n:"Legal Owner Name (As written on property deed)",t:"text",r:1,
+     w:"The exact name on the county property deed. Must match perfectly — punctuation and suffixes included.",
+     s:"This has to match your deed exactly. If your deed says 'Robert J. Smith Jr.', that's what goes here. Check your deed if unsure.",
+     tip:null,alert:"If this doesn't match county records, the listing will be blocked and documents must be re-signed. Always confirm before moving on."},
+    {n:"Signing on behalf of Trust, LLC, Corp., LP or Authority to Sell",t:"select",r:1,
+     w:"Identifies whether the person is the direct owner or an authorized representative signing on behalf of an entity.",
+     s:"Are you the individual owner, or signing on behalf of a company, trust, or as someone with power of attorney?",
+     tip:null,alert:null,opts:["No, I'm the owner","Trust","LLC","Corporation","LP","Authority to Sell / POA"]},
+    {n:"Is there a second owner?",t:"yesno",r:1,
+     w:"Whether the property is co-owned. If Yes, the second owner's name and email are required.",
+     s:"Is anyone else on the deed — like a spouse or partner?",
+     tip:"If Yes, have the second owner's email ready. Both parties may need to sign the listing agreement.",alert:null},
+    {n:"Is the Owner Occupying the Property?",t:"yesno",r:1,
+     w:"Whether the seller currently lives in the home. Affects certain disclosures.",
+     s:"Are you currently living in the property you're listing?",tip:null,alert:null},
+    {n:"Did the Owner (ownership duration)",t:"select",r:1,
+     w:"How long the seller has owned the property.",
+     s:"How long have you owned this property?",
+     tip:null,alert:null,opts:["Less than a year","1 year or more"]},
+    {n:"Parcel ID / Folio #",t:"text",r:1,
+     w:"The unique county-assigned identifier for the property. Called a 'Folio' number in Miami-Dade.",
+     s:"This is the number your county uses to identify your property. Find it on your tax bill or the county property appraiser's website.",
+     tip:"Miami-Dade: miamidade.gov/pa · Broward: bcpa.net · Palm Beach: pbcgov.com/papa",alert:null},
+    {n:"List Price",t:"number",r:1,
+     w:"The asking price as it will appear on the MLS.",
+     s:"What price do you want to list your home for?",
+     tip:"Numbers only — no $ or commas (e.g. 700000). Price changes after listing require a separate price reduction request.",alert:null},
+    {n:"Property Sub Type",t:"select",r:0,
+     w:"The type of property being listed.",
+     s:"What type of property is this — single family, condo, townhouse?",
+     tip:null,alert:null,opts:["Single Family Detached","Condo","Townhouse","Villa","Mobile Home","Multi-Family"]},
+    {n:"Flood Zone Code",t:"text",r:1,
+     w:"The FEMA flood zone designation. Required MLS disclosure — affects buyer insurance costs.",
+     s:"Do you know your flood zone code? It's on your home insurance policy or at msc.fema.gov.",
+     tip:"X = minimal risk · AE/AH = moderate-high (flood insurance likely required) · VE = high-risk coastal",alert:null},
+    {n:"Year Built",t:"number",r:1,
+     w:"The year the home was originally constructed.",
+     s:"What year was the house built? Usually on your tax bill or county appraiser's site.",tip:null,alert:null},
+    {n:"SqFt – Total & SqFt – Living",t:"number",r:1,
+     w:"Total SqFt = everything under roof including garage. Living SqFt = heated/air-conditioned interior only.",
+     s:"What's the total square footage, and what's the living area? Living area is just the air-conditioned space — not the garage.",
+     tip:"If unsure, use numbers from the county property appraiser — they match what buyers expect.",alert:null},
+    {n:"Governing Bodies",t:"select",r:1,
+     w:"Whether the property has an HOA or other governing association.",
+     s:"Is your property part of a homeowners or condo association?",
+     tip:null,alert:null,opts:["None","HOA","Condo Association","Co-op Board"]},
+    {n:"Garage Spaces",t:"number",r:1,
+     w:"Number of enclosed garage parking spaces. Enter 0 if no garage.",
+     s:"How many garage spaces does the property have?",tip:null,alert:null},
+    {n:"New Construction Y/N",t:"yesno",r:1,
+     w:"Whether this is a brand-new, never-occupied home.",
+     s:"Is this a new construction home that has never been lived in?",tip:null,alert:null},
+    {n:"Property Condition",t:"select",r:1,
+     w:"The general condition as represented by the seller — this shows on the MLS.",
+     s:"How would you describe the overall condition of the home?",
+     tip:"Encourage accuracy — this feeds directly into the MLS listing and affects buyer expectations.",alert:null,
+     opts:["New/Never Occupied","Updated/Remodeled","Resale","As-Is"]}
+  ],
+  s2:[
+    {n:"Gated Community Y/N",t:"yesno",r:1,w:"Whether the property is in a gated or guarded community.",s:"Is your community gated — with a gate, guard, or entry code?",tip:null,alert:null},
+    {n:"Association Type",t:"select",r:1,w:"The type of homeowners or property association.",s:"Does your community have an HOA? If so, what type?",tip:null,alert:null,opts:["None","HOA","Condo Association","Voluntary","Mandatory"]},
+    {n:"Assoc. Deposit Y/N",t:"yesno",r:1,w:"Whether the association requires a deposit from buyers.",s:"Does your association require a deposit from buyers?",tip:null,alert:null},
+    {n:"Membership Fee Required",t:"yesno",r:1,w:"Whether buyers must purchase a club or amenity membership.",s:"Are buyers required to pay for a membership — like golf or a club?",tip:null,alert:null},
+    {n:"Waterfront Y/N",t:"yesno",r:1,w:"Whether the property has direct waterfront access.",s:"Is the property directly on a body of water — canal, lake, ocean?",
+     tip:"If Yes, a Waterfront Features field will appear asking for the type.",alert:null},
+    {n:"Front Exposure",t:"select",r:1,w:"The direction the front of the home faces.",s:"Which direction does the front of the home face?",
+     tip:"A compass app works if they're unsure.",alert:null,opts:["North","South","East","West","NE","NW","SE","SW"]},
+    {n:"Pool Private Y/N",t:"yesno",r:1,w:"Whether the home has its own private pool (not community).",s:"Does the home have a private pool?",tip:null,alert:null},
+    {n:"Pets Allowed / Pet On Premises",t:"yesno",r:1,
+     w:"'Pets Allowed' = HOA rule. 'Pet On Premises' = disclosure that a pet currently lives in the home (for showing purposes).",
+     s:"Does your community allow pets? And do you currently have a pet living in the home?",
+     tip:"No HOA? Pets Allowed = Yes.",alert:null},
+    {n:"Stories Total",t:"number",r:1,w:"Total number of floors in the building.",s:"How many floors does the home have?",tip:null,alert:null},
+    {n:"Tax Year & Tax Amount",t:"number",r:1,w:"The year and annual property tax amount from the tax bill.",s:"What year is your tax bill from, and what was the total amount?",
+     tip:"Numbers only — no $ or commas. Most recent year is 2025.",alert:null},
+    {n:"Special Assessment Y/N",t:"yesno",r:1,w:"Whether there's an additional tax charge for improvements (road, sewer, HOA capital projects).",s:"Is there any special assessment — an extra charge beyond regular taxes?",tip:null,alert:null},
+    {n:"Short Sale / REO Y/N",t:"yesno",r:1,w:"Short Sale = selling below mortgage balance (needs lender approval). REO = bank-owned/foreclosure.",s:"Is this a short sale or bank-owned property?",tip:null,alert:null},
+    {n:"HOPA Y/N",t:"yesno",r:1,w:"Whether this is a 55+ age-restricted community under the Housing for Older Persons Act.",s:"Is your community an age-restricted 55+ community?",
+     tip:"HOPA requires 80%+ of occupied units to have a resident 55+ and must have age verification policies.",alert:null}
+  ],
+  s3:[
+    {n:"Property Photos",t:"upload",r:1,
+     w:"Photos that appear on the MLS and all syndicated sites (Zillow, Realtor.com, etc.). Quality photos = more showings.",
+     s:"You'll need at least 3 photos to move forward. The very first photo must be the exterior front of the home — that's a hard MLS rule. You can drag to reorder after uploading.",
+     tip:"Minimum 3 required. Most competitive listings use 15–25. Recommend: exterior front, backyard, kitchen, master bedroom, living room, bathrooms.",
+     alert:"The FIRST photo MUST be the exterior front. This is a hard MLS requirement — incorrect order = listing rejected."},
+    {n:"Virtually Staged Photos",t:"yesno",r:0,
+     w:"Whether any photos have been digitally staged (furniture added virtually). MLS requires this to be disclosed.",
+     s:"If any photos were virtually staged — furniture added digitally — check this box. It's an MLS requirement to disclose.",
+     tip:"When in doubt, check the box. Non-disclosure can violate MLS rules.",alert:null}
+  ],
+  s4:[
+    {n:"Construction",t:"select",r:1,w:"The primary exterior construction material.",s:"What is the main exterior material — concrete block, wood frame, stucco?",
+     tip:"In South Florida, most homes are CBS (Concrete Block Structure). Pre-Cast is common in newer builds.",alert:null,
+     opts:["CBS / Concrete Block","Wood Frame","Pre-Cast","Brick","Stucco"]},
+    {n:"Waterfront Features",t:"select",r:1,w:"Type of waterfront (only shown if Waterfront = Yes).",s:"What body of water is the property on?",
+     tip:null,alert:null,opts:["Ocean","Canal","Lake","River","Bay","Intracoastal","No Waterfront"]},
+    {n:"Interior Features",t:"multi",r:1,w:"Notable interior features buyers look for.",s:"Let's go through interior features — kitchen island, impact windows, walk-in closet. Select everything that applies.",
+     tip:"Multi-select. Take your time — more features = more buyer interest.",alert:null,
+     opts:["Kitchen Island","Walk-In Closet","Impact Doors & Windows","Split Bedrooms","Pantry","Vaulted Ceilings","Built-ins"]},
+    {n:"Master Bedroom/Bath",t:"select",r:1,w:"Features of the master bathroom en-suite.",s:"What does the master bathroom have — separate shower, tub, dual sinks?",
+     tip:null,alert:null,opts:["Separate Shower","Separate Tub","Dual Sinks","Combo Tub/Shower","Bidet"]},
+    {n:"Furnished",t:"select",r:1,w:"Whether the home is being sold furnished, unfurnished, or partially.",s:"Is the home being sold furnished, unfurnished, or negotiable?",
+     tip:null,alert:null,opts:["Furnished","Unfurnished","Partially Furnished","Negotiable"]},
+    {n:"Rooms Features",t:"select",r:1,w:"Special-purpose rooms included in the property.",s:"Does the home have any special rooms — media room, home office, gym?",
+     tip:null,alert:null,opts:["Media Room","Den/Library","Gym","Laundry In Unit","Storage","Utility Room"]},
+    {n:"Subdivision Amenities",t:"multi",r:1,w:"Community amenities available to residents.",s:"What amenities does your community have — pool, gym, tennis courts, clubhouse?",
+     tip:null,alert:null,opts:["Pool","Tennis Courts","Gym","Clubhouse","Security Guard","Playground","Sauna","Courtesy Bus"]},
+    {n:"Restrictions",t:"multi",r:1,w:"HOA or community restrictions buyers should know about.",s:"Are there restrictions — no trucks, no short-term rentals, approval required to buy?",
+     tip:null,alert:null,opts:["No Truck","No RV","No Lease 1st Year","Ok To Lease","Assoc Approval Required"]},
+    {n:"Flooring",t:"multi",r:1,w:"Type(s) of flooring in the home.",s:"What type of flooring does the home have?",
+     tip:null,alert:null,opts:["Tile","Hardwood","Laminate","Carpet","Marble","Vinyl / LVP","Terrazzo"]},
+    {n:"Heating",t:"select",r:1,w:"The type of heating system.",s:"How is the home heated — electric, gas, heat pump?",
+     tip:"In South Florida most homes have Electric or Gas. Heating may be rarely used but is required.",alert:null,opts:["Electric","Gas","Central","Heat Pump","Solar","None"]},
+    {n:"Cooling",t:"multi",r:1,w:"Type(s) of cooling/AC system. Must select at least one.",s:"How is the home cooled — central AC, mini-split, window units?",
+     tip:"Central Air is the most common in South Florida.",alert:"Required — must select at least one option or the form won't advance."},
+    {n:"Appliances Included",t:"multi",r:1,w:"Appliances that remain with the home.",s:"Which appliances are staying — fridge, stove, washer, dryer?",
+     tip:null,alert:null,opts:["Refrigerator","Dishwasher","Stove/Range","Microwave","Washer","Dryer","Garbage Disposal"]},
+    {n:"Financing Available",t:"multi",r:1,w:"Types of financing the seller will accept.",s:"What financing types will you consider — cash, conventional, FHA, VA?",
+     tip:"More types = larger buyer pool. At minimum recommend: Cash + Conventional.",alert:null,
+     opts:["Cash","Conventional","FHA","VA","Assumable","Owner Financing"]},
+    {n:"Utilities",t:"multi",r:1,w:"Utilities available or connected to the property.",s:"Does the property have city water or well? City sewer or septic?",
+     tip:null,alert:"Required — must select at least one or form won't advance.",
+     opts:["City Water","Well","City Sewer","Septic","Natural Gas","Electric","Cable Available"]},
+    {n:"Taxes (exemptions)",t:"multi",r:1,w:"Tax exemptions or classifications on the property.",s:"What tax exemptions does this property have — homestead, senior, veteran?",
+     tip:null,alert:"Required — must select at least one.",
+     opts:["Homestead Exemption","Senior Exemption","Veteran Exemption","No Homestead","City Tax","County Tax"]},
+    {n:"Bedrooms Total / Main Level Bedrooms / Baths",t:"number",r:1,
+     w:"Total bedrooms + how many are on the main floor. Full bath = shower/tub + toilet + sink. Half bath = toilet + sink only.",
+     s:"How many bedrooms total? How many on the main floor? Full baths? Half baths?",
+     tip:"Single-story home: Main Level Bedrooms = Bedrooms Total. Half baths = powder rooms (no shower/tub).",alert:null}
+  ],
+  s5:[
+    {n:"Room Type",t:"select",r:1,w:"The room being measured. Required at minimum: Living Room, Kitchen, and Master Bedroom.",
+     s:"We'll need dimensions for your main rooms — starting with the living room, then kitchen, then master bedroom.",
+     tip:null,alert:null,opts:["Living Room","Kitchen","Master Bedroom","Bedroom 2","Bedroom 3","Dining Room","Family Room"]},
+    {n:"Rooms Level",t:"select",r:1,w:"Which floor the room is on.",s:"Is this room on the main floor or upper level?",
+     tip:"Single-story home? All rooms = Main.",alert:null,opts:["Main","Upper","Lower/Basement"]},
+    {n:"Room Width & Room Length",t:"number",r:1,w:"Dimensions in feet (Width × Length). Shown in the MLS for buyers.",
+     s:"What are the dimensions of this room in feet — width by length?",
+     tip:"Exact measurements aren't required — a reasonable estimate is fine. Not legally binding.",alert:null},
+    {n:"Add Room (button)",t:"text",r:0,w:"Clicking 'Add Room' creates a new row for additional rooms.",
+     s:"If you want to add more rooms, just click 'Add Room' at the bottom.",
+     tip:"Encourage adding all key rooms — makes the listing more informative to buyers.",alert:null}
+  ],
+  s6:[
+    {n:"Public Remarks (English Only)",t:"text",r:1,
+     w:"The property description shown publicly on the MLS and all syndicated sites. This is the most important marketing copy.",
+     s:"This is what buyers will read on Zillow and the MLS. Describe the best features — upgrades, location, what makes it special. Aim for 150–300 words.",
+     tip:"Offer to help customers write or review this — a well-written description directly increases showings.",
+     alert:"No contact info, phone numbers, or URLs allowed. English only. MLS rules prohibit personal details in public remarks."},
+    {n:"Driving Directions",t:"text",r:1,w:"Step-by-step directions to the property for buyer's agents scheduling showings.",
+     s:"Enter directions from a nearby major road or landmark — the kind you'd give someone who's never been there.",
+     tip:"Start from a recognizable intersection or highway. Keep it practical.",alert:null},
+    {n:"Flood Hazard",t:"select",r:1,w:"Seller's disclosure of any known flood hazard affecting the property.",
+     s:"Are you aware of any flood hazards at this property?",
+     tip:"'No Knowledge' is acceptable. But known flooding history must be disclosed.",alert:null,
+     opts:["No Knowledge","Yes","No"]},
+    {n:"Synthetic Stucco (EIFS)",t:"select",r:1,
+     w:"Whether the exterior has EIFS — a foam-based system that looks like stucco but can trap moisture if improperly installed.",
+     s:"Is any part of the exterior synthetic stucco — also called EIFS?",
+     tip:"Most homeowners don't know this material. 'No Knowledge' is acceptable.",alert:null,opts:["No Knowledge","Yes","No"]},
+    {n:"Termite",t:"select",r:1,w:"Disclosure of any known termite infestation or treatment history.",
+     s:"Are you aware of any current or past termite issues?",
+     tip:"Required disclosure. 'No Knowledge' is acceptable if genuinely unsure.",alert:null,
+     opts:["No Knowledge","Yes — Active","Yes — Previously Treated","No"]},
+    {n:"Lead-Based Paint Hazards",t:"select",r:1,w:"Required federal disclosure for homes built before 1978.",
+     s:"Are you aware of any lead-based paint? This is required for homes built before 1978.",
+     tip:"Homes built after 1978 → 'No Knowledge' is fine.",alert:null,opts:["No Knowledge","Yes","No"]},
+    {n:"UFFI (Wall Insulation)",t:"select",r:1,
+     w:"Urea-Formaldehyde Foam Insulation — used in 1970s homes, banned due to health concerns. Required disclosure.",
+     s:"Are you aware of any UFFI insulation in the walls? This was used in some homes in the 1970s.",
+     tip:"Most customers won't know this. 'No Knowledge' is fine.",alert:null,opts:["No Knowledge","Yes","No"]},
+    {n:"Radon Gas & Asbestos",t:"select",r:1,
+     w:"Radon = naturally occurring radioactive gas. Asbestos = common in pre-1980 homes (insulation, floor tiles, popcorn ceilings). Both are required disclosures.",
+     s:"A couple more disclosures — radon gas and asbestos. Are you aware of either in the home?",
+     tip:"Florida has low radon risk. Most sellers select 'No Knowledge' for both.",alert:null,opts:["No Knowledge","Yes","No"]}
+  ],
+  s7:[
+    {n:"MLS Listing Agreement & Electronic Signature",t:"upload",r:1,
+     w:"The formal Beycome Listing Agreement authorizing Beycome of Florida LLC (licensed broker) to list the property on the MLS. Pre-filled with all the info entered in the form.",
+     s:"This is the official listing agreement. Once you sign, our team reviews everything and activates your listing — typically within 1 business day. Just click the orange 'Sign' button.",
+     tip:"Pre-filled fields: seller name, property address, list price, tax ID, phone, and email. Agreement becomes effective the day the listing is entered into the MLS.",
+     alert:"FINAL STEP — no further action needed after signing. The listing does NOT go live instantly. Beycome reviews first. Standard turnaround: 1 business day."}
+  ]
+};
+
+const TL = {text:"Text",select:"Dropdown",upload:"Upload",yesno:"Yes / No",number:"Number",multi:"Multi-Select"};
+
+function buildTable(rows) {
+  let h = `<div class="field-table">
+    <div class="field-thead"><div>Field</div><div>What it means</div><div>What to say</div></div>`;
+  rows.forEach(f => {
+    const hasExtras = f.tip || f.alert || (f.opts && f.opts.length);
+    let extras = '';
+    if (hasExtras) {
+      extras = `<div class="field-extras"><div class="extras-inner">`;
+      if (f.tip) extras += `<div class="extra-box tip"><div class="elabel">💡 Agent Tip</div>${f.tip}</div>`;
+      if (f.alert) extras += `<div class="extra-box alert"><div class="elabel">⚠️ Important</div>${f.alert}</div>`;
+      if (f.opts && f.opts.length) extras += `<div class="extra-box opts"><div class="elabel">Options</div><div class="opts-chips">${f.opts.map(o=>`<span class="opts-chip">${o}</span>`).join('')}</div></div>`;
+      extras += `</div></div>`;
+    }
+    const dsearch = `${f.n} ${f.w} ${f.s} ${f.tip||''} ${f.alert||''}`.toLowerCase();
+    h += `<div class="field-row" data-search="${dsearch.replace(/"/g,'&quot;')}">
+      <div class="field-row-top" onclick="toggleRow(this)">
+        <div class="field-name-col">
+          <div class="req-dot ${f.r?'r':'o'}"></div>
+          <div><div class="field-name">${f.n}</div><span class="ftype ${f.t}">${TL[f.t]||'Text'}</span></div>
+        </div>
+        <div class="field-what-col">${f.w}</div>
+        <div class="field-script-col">
+          <div class="field-script-text">${f.s}</div>
+          ${hasExtras?'<div class="expand-btn">▾</div>':''}
+        </div>
+      </div>
+      ${extras}
+    </div>`;
+  });
+  return h + '</div>';
+}
+
+// Render all sections
+Object.keys(D).forEach(k => {
+  const el = document.getElementById(`tbl-${k}`);
+  if (el) el.innerHTML = buildTable(D[k]);
+});
+
+function toggleRow(el) {
+  const row = el.closest('.field-row');
+  if (row.querySelector('.field-extras')) row.classList.toggle('open');
+}
+
+function go(sec, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.sidebar-item').forEach(s => s.classList.remove('active'));
+  document.getElementById('searchContainer').classList.remove('show');
+  document.getElementById('noResults').style.display = 'none';
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchCount').textContent = '';
+
+  const s = document.getElementById(`sec-${sec}`);
+  if (s) s.classList.add('active');
+  const nav = el || document.querySelector(`[data-s="${sec}"]`);
+  if (nav) nav.classList.add('active');
+}
+
+document.getElementById('searchInput').addEventListener('input', function() {
+  const q = this.value.trim().toLowerCase();
+  if (!q) { go('overview'); return; }
+
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.sidebar-item').forEach(s => s.classList.remove('active'));
+
+  let matched = [];
+  Object.keys(D).forEach(k => D[k].forEach(f => {
+    const hay = `${f.n} ${f.w} ${f.s} ${f.tip||''} ${f.alert||''}`.toLowerCase();
+    if (hay.includes(q)) matched.push(f);
+  }));
+
+  const sc = document.getElementById('searchContainer');
+  const nr = document.getElementById('noResults');
+
+  if (!matched.length) {
+    sc.classList.remove('show');
+    nr.style.display = 'block';
+    this.setAttribute('data-count','');
+    document.getElementById('searchCount').textContent = '';
+    return;
+  }
+
+  nr.style.display = 'none';
+  document.getElementById('searchCount').textContent = `${matched.length} result${matched.length!==1?'s':''}`;
+  sc.innerHTML = `<div class="section-title" style="margin-bottom:4px;">Search Results</div>
+    <div class="section-sub" style="margin-bottom:20px;">${matched.length} field${matched.length!==1?'s':''} matched</div>
+    ${buildTable(matched)}`;
+  sc.classList.add('show');
+});
+</script>
+</body>
+</html>
